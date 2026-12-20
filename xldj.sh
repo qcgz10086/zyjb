@@ -3533,7 +3533,7 @@ _show_node_link() {
             local username="$1" password="$2"
             echo ""
             _info "节点信息: 服务器: ${link_ip}, 端口: ${port}, 用户名: ${username}, 密码: ${password}"
-            return
+            url="socks5://$(_url_encode "${username}"):$(_url_encode "${password}")@${link_ip}:${port}"
             ;;
     esac
     
@@ -4867,6 +4867,7 @@ _view_nodes() {
                 # [资源优化] 合并2次jq为1次
                 local u p
                 IFS=$'\t' read -r u p <<< "$(echo "$node" | jq -r '[.users[0].username, .users[0].password] | @tsv')"
+                url="socks5://$(_url_encode "${u}"):$(_url_encode "${p}")@${link_ip}:${port}"
                 _info "  类型: SOCKS5, 地址: $display_server, 端口: $port, 用户: $u, 密码: $p"
                 ;;
         esac
